@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - Lumiere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Painel Administrativo</h1>
+    <button id="logoutBtn" class="btn btn-outline">Sair</button>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="loginCard">
+      <h2>Login do Administrador</h2>
+      <form id="loginForm">
+        <label>Email
+          <input name="email" type="email" required value="admin@gabisemijoias.com">
+        </label>
+        <label>Senha
+          <input name="password" type="password" required value="admin123">
+        </label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+      <p id="loginMsg" class="muted"></p>
+    </section>
+
+    <section id="adminArea" class="hidden">
+      <div class="cards-row">
+        <article class="card kpi"><h3>Vendas Totais</h3><p id="kpiSales">R$ 0,00</p></article>
+        <article class="card kpi"><h3>Pedidos</h3><p id="kpiOrders">0</p></article>
+        <article class="card kpi"><h3>Ticket Medio</h3><p id="kpiTicket">R$ 0,00</p></article>
+      </div>
+
+      <div class="cards-row charts">
+        <article class="card"><h3>Vendas por Dia</h3><canvas id="salesByDayChart"></canvas></article>
+        <article class="card"><h3>Vendas por Categoria</h3><canvas id="salesByCategoryChart"></canvas></article>
+        <article class="card"><h3>Vendas por Pagamento</h3><canvas id="salesByPaymentChart"></canvas></article>
+      </div>
+
+      <section class="card">
+        <h2>CRUD de Produtos</h2>
+        <form id="productForm" class="product-form">
+          <input type="hidden" name="id">
+          <label>Nome<input name="name" required></label>
+          <label>Categoria
+            <select name="category" required>
+              <option value="Aneis">Aneis</option>
+              <option value="Colares">Colares</option>
+              <option value="Brincos">Brincos</option>
+              <option value="Pulseiras">Pulseiras</option>
+            </select>
+          </label>
+          <label>Preco<input name="price" type="number" min="1" step="0.01" required></label>
+          <label>Estoque<input name="stock" type="number" min="0" step="1" required></label>
+          <label>URL da Foto<input name="imageUrl" type="url" placeholder="https://..."></label>
+          <label>Upload da Foto<input name="imageFile" type="file" accept="image/*"></label>
+          <label class="checkbox-row"><input name="isLaunch" type="checkbox"> Exibir em Lancamentos</label>
+          <div class="form-actions">
+            <button class="btn btn-outline" id="uploadBtn" type="button">Enviar Foto</button>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <button class="btn btn-outline" id="clearFormBtn" type="button">Limpar</button>
+          </div>
+        </form>
+        <p id="productMsg" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>Lista de Produtos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Preco</th>
+                <th>Estoque</th>
+                <th>Foto</th>
+                <th>Lancamento</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
