@@ -16,7 +16,7 @@ export function authRequired(req, res, next) {
         next();
     }
     catch {
-        res.status(401).json({ error: "Token invalido" });
+        res.status(401).json({ error: "Token inválido" });
     }
 }
 export function adminRequired(req, res, next) {

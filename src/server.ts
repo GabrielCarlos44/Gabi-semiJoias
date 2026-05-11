@@ -37,7 +37,7 @@ const upload = multer({
   storage,
   fileFilter: (_req, file, cb) => {
     if (!file.mimetype.startsWith("image/")) {
-      cb(new Error("Apenas imagens sao permitidas"));
+      cb(new Error("Apenas imagens são permitidas"));
       return;
     }
     cb(null, true);
@@ -63,7 +63,7 @@ app.post("/api/auth/register", async (req, res) => {
   const { name, email, password } = parsed.data;
   const exists = users.some((user) => user.email === email);
   if (exists) {
-    res.status(409).json({ error: "Email ja cadastrado" });
+    res.status(409).json({ error: "Email já cadastrado" });
     return;
   }
 
@@ -91,13 +91,13 @@ app.post("/api/auth/login", async (req, res) => {
   const { email, password } = parsed.data;
   const user = users.find((item) => item.email === email);
   if (!user) {
-    res.status(401).json({ error: "Credenciais invalidas" });
+    res.status(401).json({ error: "Credenciais inválidas" });
     return;
   }
 
   const isValid = await bcrypt.compare(password, user.passwordHash);
   if (!isValid) {
-    res.status(401).json({ error: "Credenciais invalidas" });
+    res.status(401).json({ error: "Credenciais inválidas" });
     return;
   }
 
@@ -112,12 +112,12 @@ app.get("/api/products", (_req, res) => {
 app.get("/api/products/:id", (req, res) => {
   const id = Number(req.params.id);
   if (Number.isNaN(id)) {
-    res.status(400).json({ error: "ID invalido" });
+    res.status(400).json({ error: "ID inválido" });
     return;
   }
   const product = products.find((item) => item.id === id);
   if (!product) {
-    res.status(404).json({ error: "Produto nao encontrado" });
+    res.status(404).json({ error: "Produto não encontrado" });
     return;
   }
   res.json(product);
@@ -143,7 +143,7 @@ app.post("/api/admin/products", authRequired, adminRequired, (req, res) => {
 app.put("/api/admin/products/:id", authRequired, adminRequired, (req, res) => {
   const id = Number(req.params.id);
   if (Number.isNaN(id)) {
-    res.status(400).json({ error: "ID invalido" });
+    res.status(400).json({ error: "ID inválido" });
     return;
   }
 
@@ -155,7 +155,7 @@ app.put("/api/admin/products/:id", authRequired, adminRequired, (req, res) => {
 
   const product = products.find((item) => item.id === id);
   if (!product) {
-    res.status(404).json({ error: "Produto nao encontrado" });
+    res.status(404).json({ error: "Produto não encontrado" });
     return;
   }
 
@@ -166,13 +166,13 @@ app.put("/api/admin/products/:id", authRequired, adminRequired, (req, res) => {
 app.delete("/api/admin/products/:id", authRequired, adminRequired, (req, res) => {
   const id = Number(req.params.id);
   if (Number.isNaN(id)) {
-    res.status(400).json({ error: "ID invalido" });
+    res.status(400).json({ error: "ID inválido" });
     return;
   }
 
   const index = products.findIndex((item) => item.id === id);
   if (index === -1) {
-    res.status(404).json({ error: "Produto nao encontrado" });
+    res.status(404).json({ error: "Produto não encontrado" });
     return;
   }
 
@@ -235,7 +235,7 @@ app.post("/api/checkout", authRequired, async (req: Request, res) => {
   const lines = items.map((item) => {
     const product = products.find((p) => p.id === item.productId);
     if (!product) {
-      throw new Error(`Produto ${item.productId} nao encontrado`);
+      throw new Error(`Produto ${item.productId} não encontrado`);
     }
     if (product.stock < item.quantity) {
       throw new Error(`Sem estoque para ${product.name}`);

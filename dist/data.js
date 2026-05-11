@@ -1,8 +1,8 @@
 export const products = [
     {
         id: 1,
-        name: "Anel Solitario Rose",
-        category: "Aneis",
+        name: "Anel Solitário Rosé",
+        category: "Anéis",
         price: 159,
         stock: 15,
         imageUrl: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",
@@ -10,7 +10,7 @@ export const products = [
     },
     {
         id: 2,
-        name: "Colar Coracao Duplo",
+        name: "Colar Coração Duplo",
         category: "Colares",
         price: 129,
         stock: 20,

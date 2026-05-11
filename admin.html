@@ -34,7 +34,7 @@
       <div class="cards-row">
         <article class="card kpi"><h3>Vendas Totais</h3><p id="kpiSales">R$ 0,00</p></article>
         <article class="card kpi"><h3>Pedidos</h3><p id="kpiOrders">0</p></article>
-        <article class="card kpi"><h3>Ticket Medio</h3><p id="kpiTicket">R$ 0,00</p></article>
+        <article class="card kpi"><h3>Ticket Médio</h3><p id="kpiTicket">R$ 0,00</p></article>
       </div>
 
       <div class="cards-row charts">
@@ -50,17 +50,17 @@
           <label>Nome<input name="name" required></label>
           <label>Categoria
             <select name="category" required>
-              <option value="Aneis">Aneis</option>
+              <option value="Anéis">Anéis</option>
               <option value="Colares">Colares</option>
               <option value="Brincos">Brincos</option>
               <option value="Pulseiras">Pulseiras</option>
             </select>
           </label>
-          <label>Preco<input name="price" type="number" min="1" step="0.01" required></label>
+          <label>Preço<input name="price" type="number" min="1" step="0.01" required></label>
           <label>Estoque<input name="stock" type="number" min="0" step="1" required></label>
           <label>URL da Foto<input name="imageUrl" type="url" placeholder="https://..."></label>
           <label>Upload da Foto<input name="imageFile" type="file" accept="image/*"></label>
-          <label class="checkbox-row"><input name="isLaunch" type="checkbox"> Exibir em Lancamentos</label>
+          <label class="checkbox-row"><input name="isLaunch" type="checkbox"> Exibir em Lançamentos</label>
           <div class="form-actions">
             <button class="btn btn-outline" id="uploadBtn" type="button">Enviar Foto</button>
             <button class="btn btn-primary" type="submit">Salvar</button>
@@ -79,11 +79,11 @@
                 <th>ID</th>
                 <th>Nome</th>
                 <th>Categoria</th>
-                <th>Preco</th>
+                <th>Preço</th>
                 <th>Estoque</th>
                 <th>Foto</th>
-                <th>Lancamento</th>
-                <th>Acoes</th>
+                <th>Lançamento</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody id="productsTableBody"></tbody>

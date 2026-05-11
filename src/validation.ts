@@ -24,7 +24,7 @@ export const checkoutSchema = z.object({
 
 export const productCreateSchema = z.object({
   name: z.string().min(3),
-  category: z.enum(["Aneis", "Colares", "Brincos", "Pulseiras"]),
+  category: z.enum(["Anéis", "Colares", "Brincos", "Pulseiras"]),
   price: z.number().positive(),
   stock: z.number().int().min(0),
   imageUrl: z.union([z.string().url(), z.string().startsWith("/uploads/"), z.literal("")]).default(""),

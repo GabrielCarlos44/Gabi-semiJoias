@@ -26,7 +26,7 @@ export function authRequired(req: Request, res: Response, next: NextFunction): v
     (req as Request & { user: AuthPayload }).user = decoded;
     next();
   } catch {
-    res.status(401).json({ error: "Token invalido" });
+    res.status(401).json({ error: "Token inválido" });
   }
 }
 

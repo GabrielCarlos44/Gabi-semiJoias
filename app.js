@@ -26,7 +26,7 @@ function productCardTemplate(product) {
   return `
     <article class="product-card">
       ${image}
-      <span class="tag">Lancamento</span>
+      <span class="tag">Lançamento</span>
       <h3>${product.name}</h3>
       <p>${product.category} • Estoque: ${product.stock}</p>
       <strong>${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(product.price)}</strong>
@@ -42,9 +42,9 @@ async function loadLaunches() {
     const launches = products.filter((item) => item.isLaunch);
     launchGrid.innerHTML = launches.length
       ? launches.map(productCardTemplate).join("")
-      : `<article class="product-card"><h3>Sem lancamentos no momento</h3><p>Novo cadastro de lancamento aparecera aqui automaticamente.</p></article>`;
+      : `<article class="product-card"><h3>Sem lançamentos no momento</h3><p>Novo cadastro de lançamento aparecerá aqui automaticamente.</p></article>`;
   } catch {
-    launchGrid.innerHTML = `<article class="product-card"><h3>Erro ao carregar lancamentos</h3><p>Tente novamente em alguns segundos.</p></article>`;
+    launchGrid.innerHTML = `<article class="product-card"><h3>Erro ao carregar lançamentos</h3><p>Tente novamente em alguns segundos.</p></article>`;
   }
 }
 

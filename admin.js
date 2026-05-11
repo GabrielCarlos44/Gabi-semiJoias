@@ -81,7 +81,7 @@ async function loadProducts() {
       <td>${formatCurrency(item.price)}</td>
       <td>${item.stock}</td>
       <td>${item.imageUrl ? `<img class="thumb" src="${item.imageUrl}" alt="${item.name}">` : "-"}</td>
-      <td>${item.isLaunch ? "Sim" : "Nao"}</td>
+      <td>${item.isLaunch ? "Sim" : "Não"}</td>
       <td>
         <button class="btn btn-outline" data-edit-id="${item.id}">Editar</button>
         <button class="btn btn-primary" data-delete="${item.id}">Excluir</button>
@@ -111,7 +111,7 @@ async function loadProducts() {
       if (!confirm(`Excluir produto #${id}?`)) return;
       try {
         await api(`/api/admin/products/${id}`, { method: "DELETE" });
-        productMsg.textContent = "Produto excluido com sucesso.";
+        productMsg.textContent = "Produto excluído com sucesso.";
         await Promise.all([loadProducts(), loadReports()]);
       } catch (error) {
         productMsg.textContent = error.message;
@@ -242,7 +242,7 @@ uploadBtn.addEventListener("click", async () => {
 logoutBtn.addEventListener("click", () => {
   token = "";
   localStorage.removeItem(tokenKey);
-  showLogin("Sessao encerrada.");
+  showLogin("Sessão encerrada.");
   destroyCharts();
 });
 
