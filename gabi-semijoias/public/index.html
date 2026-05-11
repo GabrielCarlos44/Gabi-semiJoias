@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabi Semi Joias</title>
+  <meta name="description" content="Semi joias elegantes com qualidade premium, 3 meses de garantia e pagamento facilitado.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="announce-bar">FRETE GRÁTIS ACIMA DE R$199 • 3 MESES DE GARANTIA • PARCELAMENTO NO CARTÃO</div>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">Gabi Joias</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">Menu</button>
+      <nav class="nav" id="navMenu">
+        <a href="#home">Início</a>
+        <a href="#lançamentos">Lançamentos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#conta">Conta</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <p class="eyebrow light">Nova Coleção 2026</p>
+        <h1>Elegância minimalista para todos os momentos</h1>
+        <p>Peças com brilho sofisticado, acabamento premium e excelente custo-benefício.</p>
+        <div class="hero-actions">
+          <a href="#lançamentos" class="btn btn-primary">Comprar agora</a>
+          <a href="#catalogo" class="btn btn-outline">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft benefits">
+      <div class="container">
+        <article><h4>3 Meses de Garantia</h4><p>Todas as joias com troca e suporte pós-venda.</p></article>
+        <article><h4>Pagamento Flexível</h4><p>Cartão com parcelamento, Pix e dinheiro.</p></article>
+        <article><h4>Qualidade Premium</h4><p>Semijoias duráveis com acabamento superior.</p></article>
+        <article><h4>Prata 925 e Banho 18K</h4><p>Coleção em expansão para peças ainda mais nobres.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="lançamentos">
+      <div class="container">
+        <p class="eyebrow">Lançamentos</p>
+        <h2>Novidades da Semana</h2>
+        <div class="products-grid" id="launchGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="catalogo">
+      <div class="container">
+        <p class="eyebrow">Catálogo</p>
+        <h2>Todas as peças</h2>
+        <div class="products-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">Nossa marca</p>
+          <h2>Beleza acessível com acabamento de luxo</h2>
+          <p>
+            A Gabi Joias foi criada para unir design sofisticado, preço justo e alta durabilidade.
+            Nosso foco é trazer semijoias atemporais que valorizam cada look.
+          </p>
+          <p>
+            Estamos expandindo continuamente nosso acervo com prata 925 e linhas com banho
+            de ouro 18K, mantendo a curadoria de qualidade que nossas clientes amam.
+          </p>
+        </div>
+        <div class="about-box">
+          <h3>Compre com confiança</h3>
+          <ul>
+            <li><strong>Garantia:</strong> 3 meses para todas as peças</li>
+            <li><strong>Troca e devolução:</strong> política ativa para toda a loja</li>
+            <li><strong>Pagamentos:</strong> cartão (parcelado), Pix e dinheiro</li>
+            <li><strong>Linha premium:</strong> prata 925 e banho 18K em expansão</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="conta">
+      <div class="container">
+        <p class="eyebrow">Minha conta</p>
+        <h2>Login de Cliente e Admin</h2>
+        <div class="account-grid">
+          <article class="account-card">
+            <h3>Entrar</h3>
+            <form id="loginFormSite">
+              <label>Email<input name="email" type="email" required></label>
+              <label>Senha<input name="password" type="password" required></label>
+              <button class="btn btn-primary" type="submit">Fazer login</button>
+            </form>
+          </article>
+          <article class="account-card">
+            <h3>Criar conta</h3>
+            <form id="registerFormSite">
+              <label>Nome<input name="name" required></label>
+              <label>Email<input name="email" type="email" required></label>
+              <label>Senha<input name="password" type="password" minlength="6" required></label>
+              <button class="btn btn-primary" type="submit">Cadastrar</button>
+            </form>
+          </article>
+        </div>
+        <article class="account-card account-status">
+          <p id="accountStatus">Você ainda não está logado.</p>
+          <div class="account-actions">
+            <a class="btn btn-outline hidden" id="adminAccessLink" href="/admin">Painel Admin</a>
+            <button class="btn btn-outline" id="logoutBtnSite" type="button">Sair</button>
+          </div>
+        </article>
+        <article class="account-card">
+          <h3>Minhas compras</h3>
+          <p class="muted">Use seu ID de usuário para consultar pedidos: <strong id="userIdBadge">-</strong></p>
+          <div id="ordersListSite" class="orders-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact">
+        <p class="eyebrow">Atendimento</p>
+        <h2>Precisa de ajuda para escolher?</h2>
+        <p>
+          Fale conosco para recomendações de peças, dúvidas sobre materiais e
+          acompanhamento de pedidos.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/5594992363005" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a class="btn btn-outline" href="mailto:usegabijoias@gmail.com">E-mail</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Gabi Semi Joias</p>
+      <p>Semijoias com estilo, qualidade e confiança.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
